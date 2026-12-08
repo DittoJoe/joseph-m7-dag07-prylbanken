@@ -1,0 +1,4 @@
+.knapp { border: 0; border-radius: 0.5rem; padding: 0.5rem 1rem; font: inherit; font-weight: 600; cursor: pointer; }
+.primar { background: var(--gron); color: white; }
+.sekundar { background: white; color: var(--gron); border: 2px solid var(--gron); }
+.knapp:disabled { opacity: 0.5; cursor: not-allowed; }

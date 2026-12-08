@@ -1,0 +1,40 @@
+:root {
+  --gron: #1f6f4a;
+  --morkt: #1f2a24;
+  --ljust: #f4f1ea;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--morkt);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ljust); }
+
+.header { background: var(--morkt); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.header h1 { margin: 0; font-size: 1.6rem; }
+.header__slogan { margin: 0.2rem 0 0; color: #b9d8c8; }
+.header nav { display: flex; gap: 1.25rem; }
+.header a { color: white; text-decoration: none; }
+.header a:hover { color: #9be0bc; }
+
+main { max-width: 64rem; margin: 0 auto; padding: 2rem 1rem; }
+
+.prylar { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
+.kort { background: white; border-radius: 0.75rem; padding: 1rem; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
+.kort__bild { font-size: 3rem; text-align: center; }
+.kort h3 { margin: 0.5rem 0 0.25rem; }
+.kort__kategori { margin: 0; color: #5b6b62; }
+.kort__pris { font-weight: 700; color: var(--gron); margin: 0.5rem 0 0; }
+
+.footer { text-align: center; padding: 1.5rem; color: #5b6b62; }
+
+.header__favoriter { margin: 0; color: #ffd7e0; font-weight: 600; }
+
+.filter { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem 1rem; align-items: end; background: white; padding: 1rem; border-radius: 0.75rem; margin-bottom: 1.5rem; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
+.filter label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; }
+.filter input[type="text"], .filter input[type="number"], .filter select { font: inherit; padding: 0.4rem; border: 1px solid #9aa89f; border-radius: 0.4rem; }
+.filter .filter__check { flex-direction: row; align-items: center; }
+.antal { color: #5b6b62; }
+
+.lan { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; }
+.lan li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; border-bottom: 1px solid #e3e0d6; padding-bottom: 0.5rem; }
+.lan__namn { flex: 1 1 10rem; font-weight: 600; }
+.lan__summa { font-weight: 700; color: var(--gron); }
