@@ -3,7 +3,7 @@
 //   - byt useState för favoriter mot: const [favoriter, setFavoriter] = useLocalStorage<number[]>("favoriter", []);
 //   - byt ut hela useEffect-blocket + hamtning/forsok-state mot: const { hamtning, forsokIgen } = usePrylar();
 //   - omslut allt som returneras i <LanProvider> ... </LanProvider> (import från ./context/LanContext.tsx)
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Layout from "./components/Layout.tsx";
 import Prylar from "./components/Prylar.tsx";
 import Filter from "./components/Filter.tsx";
@@ -19,20 +19,7 @@ import type { Filter as FilterTyp, Hamtning } from "./types.ts";
 export default function App() {
   const [favoriter, setFavoriter] = useState<number[]>([]);
   const [filter, setFilter] = useState<FilterTyp>(tomtFilter);
-  const [hamtning, setHamtning] = useState<Hamtning>({ status: "laddar" });
-  const [forsok, setForsok] = useState(0);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    hamtaPrylar(controller.signal)
-      .then((prylar) => setHamtning({ status: "klar", prylar }))
-      .catch((err: unknown) => {
-        if (err instanceof DOMException && err.name === "AbortError") return;
-        const meddelande = err instanceof Error ? err.message : "Något gick fel";
-        setHamtning({ status: "fel", meddelande });
-      });
-    return () => controller.abort();
-  }, [forsok]);
+  const { hamtning, forsokIgen } = usePrylar();
 
   function forsokIgen() {
     setHamtning({ status: "laddar" });
