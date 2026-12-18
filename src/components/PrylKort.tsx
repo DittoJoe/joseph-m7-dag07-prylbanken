@@ -4,6 +4,7 @@ import { formatPris } from "../utils/format.ts";
 import StatusBadge from "./StatusBadge.tsx";
 import Button from "./Button.tsx";
 import styles from "./PrylKort.module.css";
+import { useLan } from "../context/LanContext.tsx";
 
 type PrylKortProps = {
   pryl: Pryl;

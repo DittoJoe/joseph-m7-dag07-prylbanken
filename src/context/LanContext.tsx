@@ -21,12 +21,20 @@ const LanContext = createContext<LanContextVarde | null>(null);
 
 export function LanProvider({ children }: { children: ReactNode }) {
   const [lan, setLan] = useLocalStorage<Lan[]>("lan", []);
-  function dispatch(action) { setLan((prev) => lanReducer(prev, action)); }
-  return <LanContext.Provider value={{ lan, dispatch }}>{children}</LanContext.Provider>;
+
+  function dispatch(action: LanAction) {
+    setLan((prev) => lanReducer(prev, action));
+  }
+
+  return (
+    <LanContext.Provider value={{ lan, dispatch }}>
+      {children}
+    </LanContext.Provider>
+  );
 }
 
 export function useLan(): LanContextVarde {
-  const varde = useContext(LanContext)
+  const varde = useContext(LanContext);
   if (!varde) {
     throw new Error("useLan måste användas inuti en LanProvider");
   }

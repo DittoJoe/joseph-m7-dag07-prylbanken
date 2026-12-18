@@ -11,20 +11,17 @@ import Card from "./components/Card.tsx";
 import Laddar from "./components/Laddar.tsx";
 import Felmeddelande from "./components/Felmeddelande.tsx";
 import Lanelista from "./components/Lanelista.tsx";
-import { hamtaPrylar } from "./api/prylar.ts";
 import { toggleFavorit } from "./utils/favoriter.ts";
 import { filtreraPrylar, tomtFilter } from "./utils/filter.ts";
-import type { Filter as FilterTyp, Hamtning } from "./types.ts";
+import type { Filter as FilterTyp } from "./types.ts";
+import { usePrylar } from "./hooks/usePrylar.ts";
+import { LanProvider } from "./context/LanContext.tsx";
+import { useLocalStorage } from "./hooks/useLocalStorage.ts";
 
 export default function App() {
-  const [favoriter, setFavoriter] = useState<number[]>([]);
+  const [favoriter, setFavoriter] = useLocalStorage<number[]>("favoriter", []);
   const [filter, setFilter] = useState<FilterTyp>(tomtFilter);
   const { hamtning, forsokIgen } = usePrylar();
-
-  function forsokIgen() {
-    setHamtning({ status: "laddar" });
-    setForsok(forsok + 1);
-  }
 
   function innehall() {
     if (hamtning.status === "laddar") return <Laddar />;
@@ -48,16 +45,18 @@ export default function App() {
   }
 
   return (
-    <Layout antalFavoriter={favoriter.length}>
-      {innehall()}
-      <Lanelista />
-      <Card rubrik="Så funkar det">
-        <ol>
-          <li>Hitta en pryl hos en granne.</li>
-          <li>Tryck på Låna.</li>
-          <li>Hämta, använd och lämna tillbaka.</li>
-        </ol>
-      </Card>
-    </Layout>
+   <LanProvider>
+      <Layout antalFavoriter={favoriter.length}>
+        {innehall()}
+        <Lanelista />
+        <Card rubrik="Så funkar det">
+          <ol>
+            <li>Hitta en pryl hos en granne.</li>
+            <li>Tryck på Låna.</li>
+            <li>Hämta, använd och lämna tillbaka.</li>
+          </ol>
+        </Card>
+      </Layout>
+    </LanProvider>
   );
 }

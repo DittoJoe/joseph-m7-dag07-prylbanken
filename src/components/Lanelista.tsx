@@ -3,6 +3,7 @@ import { MAX_DAGAR, MIN_DAGAR, totalSumma } from "../utils/lanReducer.ts";
 import { formatPris } from "../utils/format.ts";
 import Card from "./Card.tsx";
 import Button from "./Button.tsx";
+import { useLan } from "../context/LanContext.tsx";
 
 export default function Lanelista() {
   // Steg 4 · Inga props längre: listan och dispatch kommer från context.
